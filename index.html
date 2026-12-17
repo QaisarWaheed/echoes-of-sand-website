@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echoes of Sand</title>
+<meta name="claude:search" content="A one-page website for the action RPG Echoes of Sand, designed after the game's own main menu. It opens with the First King rising out of a shining lake as the page flows up beneath him, then shows the main menu's living painting of Kael at the sunset citadel (cape, banner, clouds and birds moving, embers and sand drifting) with the gold logo and menu entries. Below: crimson banners of Kael, the story, six places in looping in-game clips, Kael's powers on gold-framed plates, his companions and the coming release.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --dusk:#625776;--mauve:#a26976;--ember:#f19158;--glow:#fdae3f;--sun:#fffbe9;
+  --crimson:#a43311;--blood:#7a2410;--rust:#8a3c1c;--leather:#2c1a10;--leather2:#432817;
+  --gold:#d1a866;--gold-hi:#f4d48c;--gold-lo:#8f6224;--parch:#eddbb8;--paper:#fbf1e1;--sand:#f5e3c9;
+  --ink:#2f1a10;--soft:#6a4a36;--serif:"Palatino Linotype","Book Antiqua",Palatino,"EB Garamond",Georgia,serif}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--serif);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;margin:0 0 .45em;color:var(--ink)}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:.01em}
+h3{font-size:22px}
+p{margin:0 0 1em;max-width:64ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(60px,7vw,110px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1220px;margin:0 auto}
+.head{display:grid;justify-items:center;text-align:center;margin-bottom:clamp(30px,4vw,50px)}
+.head p{color:var(--soft);margin:0;font-style:italic;font-size:19px}
+.caps{text-transform:uppercase;letter-spacing:.08em}
+/* the menu's gold rule with a diamond in the middle */
+.rule{position:relative;width:min(420px,80%);height:1px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent)}
+.rule::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;transform:translate(-50%,-50%) rotate(45deg);background:var(--gold)}
+.gem{display:inline-block;width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--gold);flex:none}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px}
+
+/* gold-framed plate, after the game's menu button art: a gold rim, dark leather inside, pointed ends */
+.plate{--cut:22px;position:relative;display:inline-grid;padding:3px;background:linear-gradient(#fbe3a0,#d39a3c 45%,#8f6224 70%,#e9bd67);clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% 50%,calc(100% - var(--cut)) 100%,var(--cut) 100%,0 50%);text-decoration:none}
+.plate>span{display:flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:10px calc(var(--cut) + 18px);background:radial-gradient(ellipse at 50% 0,#5a361c,var(--leather) 70%);color:var(--parch);font:600 18px var(--serif);letter-spacing:.06em;clip-path:polygon(calc(var(--cut) - 2px) 0,calc(100% - var(--cut) + 2px) 0,100% 50%,calc(100% - var(--cut) + 2px) 100%,calc(var(--cut) - 2px) 100%,0 50%);box-shadow:inset 0 0 0 1px rgba(244,212,140,.35)}
+a.plate:hover>span,button.plate:hover>span{background:radial-gradient(ellipse at 50% 0,#7a4a22,#3a2213 70%);color:#fff3d6}
+.plate.hot{background:linear-gradient(#fff0b8,#f0b44a 45%,#a86e22 70%,#ffd27a);filter:drop-shadow(0 0 10px rgba(253,174,63,.55))}
+button.plate{border:0;font:inherit;cursor:pointer}
+button.plate[disabled]{cursor:not-allowed}
+
+/* framed parchment card with gold corner gems */
+.card{position:relative;background:linear-gradient(#fffaf0,#f6e8cf);border:1px solid #c99a55;box-shadow:inset 0 0 0 4px #fffaf0,inset 0 0 0 5px #dcb877,0 10px 26px rgba(98,52,24,.12)}
+.card::before,.card::after{content:"";position:absolute;top:-6px;width:11px;height:11px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 0 2px #fffaf0}
+.card::before{left:-6px}.card::after{right:-6px}
+
+/* ---------- small top bar, shown once the hero is passed */
+nav.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:22px;padding:8px max(5vw,16px);background:linear-gradient(rgba(44,26,16,.94),rgba(44,26,16,.88));border-bottom:1px solid rgba(209,168,102,.55);transform:translateY(-110%);transition:transform .35s ease}
+nav.bar.on{transform:none}
+nav.bar .logo{margin-right:auto;display:block;height:40px}
+nav.bar .logo img{height:100%;width:auto}
+nav.bar a.l{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--parch);font-size:16px;letter-spacing:.08em;text-transform:uppercase;padding:10px 2px}
+nav.bar a.l .gem{width:7px;height:7px;opacity:.7}
+nav.bar a.l:hover{color:var(--gold-hi)}
+nav.bar a.l:hover .gem{background:var(--gold);opacity:1}
+
+/* ---------- hero: the main menu's living painting */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1200px;overflow:hidden;background:#b8603a url(menu/painting_small.jpg) center/cover;isolation:isolate}
+.hero canvas,.hero .still{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .still{object-fit:cover;object-position:38% 50%}
+.hero.gl .still{visibility:hidden}
+.hero .shade{position:absolute;inset:0 0 0 42%;background:linear-gradient(90deg,rgba(28,16,10,0),rgba(28,16,10,.38) 45%,rgba(28,16,10,.62));pointer-events:none}
+.menu{position:absolute;left:57.5%;width:40%;top:0;bottom:0;color:var(--parch);text-align:center}
+.menu .logo{position:absolute;left:0;right:0;top:7%;height:29%;display:grid;place-items:center}
+.menu .logo::before{content:"";position:absolute;left:-15%;right:-15%;top:-20%;bottom:-20%;background:radial-gradient(closest-side,rgba(255,128,51,.16),transparent);animation:breath 9s ease-in-out infinite}
+@keyframes breath{50%{opacity:.55}}
+.menu .logo img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(30,10,0,.5))}
+.menu h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.menu .tag{position:absolute;left:0;right:0;top:37.2%;margin:0 auto;max-width:none;font-style:italic;font-size:clamp(17px,2.2vh,24px);color:#e9d6b6;text-shadow:0 1px 8px rgba(20,8,0,.6)}
+.menu .rule{position:absolute;left:50%;top:43%;width:min(520px,82%);transform:translateX(-50%);margin:0;background:linear-gradient(90deg,transparent,rgba(158,125,77,.85) 25%,rgba(158,125,77,.85) 75%,transparent)}
+.menu ul{position:absolute;left:0;right:0;top:48%;margin:0;padding:0;list-style:none;display:grid;gap:clamp(6px,1.4vh,16px);justify-items:center}
+.menu li a{position:relative;display:flex;align-items:center;gap:18px;min-height:48px;padding:6px 40px;text-decoration:none;color:var(--parch);font-size:clamp(20px,3vh,32px);letter-spacing:.02em;text-transform:uppercase;text-shadow:0 2px 10px rgba(20,8,0,.6);background:linear-gradient(90deg,transparent,rgba(56,33,15,0) 50%,transparent);transition:background .15s,color .15s}
+.menu li a::after{content:"";position:absolute;left:50%;bottom:10%;height:2px;width:0;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(255,191,102,.9),transparent);transition:width .25s}
+.menu li a:hover,.menu li a:focus-visible{background:linear-gradient(90deg,transparent,rgba(56,33,15,.75) 50%,transparent);color:#fff3d6}
+.menu li a:hover::after,.menu li a:focus-visible::after{width:calc(100% - 40px)}
+.menu li a:hover .gem,.menu li a:focus-visible .gem{background:var(--gold)}
+.menu .foot{position:absolute;left:0;right:0;bottom:6.5%;margin:0 auto;max-width:none;font-size:clamp(15px,1.7vh,18px);color:rgba(214,190,152,.85)}
+.hero .edge{position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#8f6224,#f4d48c 50%,#8f6224);z-index:3}
+
+/* ---------- Kael's banners: crimson cloth with the gold sigil, as on the painting */
+.banners{background:linear-gradient(180deg,#6f5a7c 0%,#a26976 34%,#e08a62 70%,#f3b37a 100%);color:#fff3e2;position:relative;overflow:hidden}
+.banners .head h2{color:#fff3e2;text-shadow:0 2px 14px rgba(60,20,30,.35)}
+.banners .head p{color:#ffe3cc}
+.banners .rule{background:linear-gradient(90deg,transparent,var(--gold-hi) 30%,var(--gold-hi) 70%,transparent)}.banners .rule::after{background:var(--gold-hi)}
+.flags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,48px);max-width:1120px;margin:0 auto}
+.flag{display:grid;justify-items:center;transform-origin:50% 0;animation:sway 7s ease-in-out infinite}
+.flag:nth-child(2){animation-delay:-2.3s}.flag:nth-child(3){animation-delay:-4.6s}
+@keyframes sway{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg)}}
+.pole{width:110%;height:12px;border-radius:6px;background:linear-gradient(#a37a52,#5a3a22 60%,#3a2414);position:relative;z-index:2;box-shadow:0 4px 8px rgba(40,15,5,.35)}
+.pole::before,.pole::after{content:"";position:absolute;top:-5px;width:22px;height:22px;transform:rotate(45deg);background:linear-gradient(135deg,#f4d48c,#8f6224)}
+.pole::before{left:-10px}.pole::after{right:-10px}
+.cloth{position:relative;width:100%;margin-top:-3px;padding:6px;background:linear-gradient(#e8b45a,#9a6a26);clip-path:polygon(0 0,100% 0,100% 88%,92% 93%,86% 89%,78% 97%,70% 91%,62% 100%,54% 93%,46% 99%,38% 92%,30% 98%,22% 90%,14% 96%,7% 91%,0 95%)}
+.cloth .in{clip-path:polygon(0 0,100% 0,100% 88%,92% 93%,86% 89%,78% 97%,70% 91%,62% 100%,54% 93%,46% 99%,38% 92%,30% 98%,22% 90%,14% 96%,7% 91%,0 95%);padding:24px 16px 64px;display:grid;justify-items:center;text-align:center;background:linear-gradient(#b83c16,#a43311 35%,#7a2410);position:relative;overflow:hidden}
+.cloth .in::before{content:"";position:absolute;inset:9px 9px auto;height:calc(100% - 60px);border:1px solid rgba(244,212,140,.5);pointer-events:none}
+.sigil{width:50px;height:50px;margin-bottom:8px;color:var(--gold-hi)}
+.flag h3{color:#fff1da;font-size:clamp(19px,2vw,25px);margin:0 0 4px;letter-spacing:.04em}
+.flag .motto{font-style:italic;font-size:16.5px;color:#ffd9b8;max-width:26ch;margin:0 0 4px}
+.flag img{position:relative;width:94%;height:auto;aspect-ratio:3/6;object-fit:contain;object-position:bottom;margin-top:6px;filter:drop-shadow(0 12px 14px rgba(40,10,0,.4))}
+.f3 .in::after{content:"";position:absolute;left:50%;top:40%;width:85%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(127,178,255,.4),transparent 65%);pointer-events:none}
+
+/* ---------- story */
+.story{background:linear-gradient(var(--paper),var(--sand))}
+.story .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.story h2{color:var(--rust)}
+.drop:first-letter{font:700 72px/.82 var(--serif);float:left;margin:6px 12px 0 0;color:var(--crimson)}
+.chapters{display:grid;gap:22px}
+.chapter{padding:26px 28px 24px}
+.chapter small{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--gold-lo);letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.chapter h3{margin:.3em 0 .3em;font-size:27px;color:var(--ink)}
+.chapter p{margin:0;font-size:17px;color:var(--soft)}
+
+/* ---------- world */
+.world{background:linear-gradient(var(--sand),#f1d6b6)}
+.world h2{color:var(--rust)}
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px}
+.pl{padding:9px}
+.pl picture{display:block;position:relative;border:1px solid #a87a3c}
+.pl img{display:block;width:100%;height:auto;aspect-ratio:540/248;object-fit:cover;background:#c98a5a}
+.pl .live{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:7px;background:rgba(44,26,16,.72);color:var(--parch);font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border:1px solid rgba(209,168,102,.6)}
+.pl .live::before{content:"";width:7px;height:7px;transform:rotate(45deg);background:#ff7a3c;box-shadow:0 0 8px #ff7a3c}
+.pl div{padding:16px 12px 10px}
+.pl h3{font-size:21px;margin-bottom:.25em}
+.pl p{font-size:16.5px;margin:0;color:var(--soft)}
+
+/* ---------- powers: one gold-framed plate per power */
+.powers{background:linear-gradient(180deg,#f1d6b6,#e9b98c)}
+.powers h2{color:var(--rust)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
+.slot{--cut:20px;display:grid;padding:3px;background:linear-gradient(#fbe3a0,#d39a3c 45%,#8f6224 70%,#e9bd67);clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.slot>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start;padding:22px 22px 20px;background:radial-gradient(ellipse at 30% 0,#5a361c,var(--leather) 75%);color:var(--parch);clip-path:polygon(calc(var(--cut) - 1px) 0,calc(100% - var(--cut) + 1px) 0,100% calc(var(--cut) - 1px),100% calc(100% - var(--cut) + 1px),calc(100% - var(--cut) + 1px) 100%,calc(var(--cut) - 1px) 100%,0 calc(100% - var(--cut) + 1px),0 calc(var(--cut) - 1px))}
+.icon{width:64px;height:64px;display:grid;place-items:center;transform:rotate(45deg) scale(.78);background:radial-gradient(circle,#4a2a14,#1c0f08);border:2px solid var(--gold);box-shadow:inset 0 0 14px rgba(253,174,63,.35)}
+.icon svg{width:40px;height:40px;transform:rotate(-45deg) scale(1.28)}
+.slot h3{color:#fff1da;font-size:21px;margin:2px 0 4px;letter-spacing:.03em}
+.slot kbd{display:inline-block;font:600 14px var(--serif);letter-spacing:.06em;color:var(--gold-hi);border:1px solid rgba(209,168,102,.7);padding:1px 9px;margin-bottom:6px}
+.slot p{margin:0;font-size:16px;color:#e9d3b2}
+.slot .when{display:block;margin-top:6px;font-style:italic;font-size:15px;color:var(--gold)}
+
+/* ---------- companions */
+.party{background:var(--paper)}
+.party h2{color:var(--rust)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:26px}
+.mate{padding:32px 26px 28px;text-align:center}
+.mate .crest{width:72px;height:72px;margin:0 auto 16px;display:grid;place-items:center;font:700 30px var(--serif);color:#fff1da;transform:rotate(45deg) scale(.82);box-shadow:0 0 0 3px #fffaf0,0 0 0 5px var(--gold)}
+.mate .crest b{transform:rotate(-45deg) scale(1.2);font-weight:700}
+.mate h3{font-size:26px;margin-bottom:2px}
+.mate .role{display:block;color:var(--gold-lo);font-style:italic;font-size:17px;margin-bottom:10px}
+.mate p{margin:0 auto;font-size:17px;color:var(--soft)}
+
+/* ---------- release: the citadel side of the menu painting */
+.release{position:relative;text-align:center;color:var(--parch);background:linear-gradient(rgba(60,30,30,.35),rgba(44,22,14,.55)),url(menu/painting_small.jpg) 85% 45%/cover}
+.release h2{color:#fff1da;font-size:clamp(34px,5.2vw,60px);text-shadow:0 3px 18px rgba(30,10,0,.5)}
+.release .rule{background:linear-gradient(90deg,transparent,var(--gold-hi) 30%,var(--gold-hi) 70%,transparent)}.release .rule::after{background:var(--gold-hi)}
+.release p{margin:0 auto 1.3em;max-width:54ch;color:#fbe6c8;font-size:19px;text-shadow:0 1px 8px rgba(30,10,0,.6)}
+.date{margin:6px 0 30px}
+.date>span{font-size:clamp(19px,2.4vw,25px);letter-spacing:.08em;text-transform:uppercase}
+.dl{display:inline-grid;gap:12px;justify-items:center}
+.dl .plate>span{min-height:60px;font-size:20px;padding-inline:60px}
+.dl small{font-size:16px;font-style:italic;color:#fbe0bd;text-shadow:0 1px 6px rgba(30,10,0,.6)}
+
+footer{background:var(--leather);color:#e2cba6;padding:28px max(5vw,16px);display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:16px;border-top:3px solid var(--gold-lo)}
+footer img{height:38px;width:auto}
+
+@media(max-width:900px){
+  .story .grid{grid-template-columns:minmax(0,1fr)}
+  .flags{grid-template-columns:minmax(0,1fr);max-width:380px}
+  nav.bar a.l{display:none}
+  .hero .shade{inset:auto 0 0 0;height:62%;background:linear-gradient(rgba(28,16,10,0),rgba(28,16,10,.55) 40%,rgba(28,16,10,.7))}
+  .menu{left:4%;width:92%;top:auto;height:62%;bottom:0}
+  .menu .logo{top:4%;height:22%}
+  .menu .tag{top:27%}
+  .menu .rule{top:35%}
+  .menu ul{top:39%}
+  .menu li a{font-size:22px;min-height:46px}
+  .menu .foot{bottom:4%}
+}
+@media(prefers-reduced-motion:reduce){.flag,.menu .logo::before{animation:none}}
+
+/* ---------- the opening: the First King rises out of the lake */
+#intro{position:fixed;inset:0;z-index:25;pointer-events:none}
+#intro .sky{position:absolute;inset:0;background:linear-gradient(#625776,#a26976 22%,#f19158 45%,#fdae3f 58%,#ffc468 62%);transition:opacity 1.6s ease}
+#intro .sun{position:absolute;left:50%;top:44%;width:min(70vw,620px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fffbe6 0,#fff1b8 22%,rgba(255,226,140,.55) 42%,rgba(255,210,120,0) 70%)}
+#intro .dunes{position:absolute;left:0;right:0;bottom:38%;width:100%;height:22vh}
+#intro .lake{position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(#f6b06a,#c9786a 35%,#8a5f78 75%,#6f5a7c);overflow:hidden}
+#intro .glint{position:absolute;left:-10%;right:-10%;top:0;bottom:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,0) 0 14px,rgba(255,255,255,.28) 14px 16px,rgba(255,255,255,0) 16px 34px);animation:drift 3s linear infinite}
+@keyframes drift{to{transform:translateY(34px)}}
+#intro .road{position:absolute;left:50%;top:0;width:min(46vw,420px);height:100%;transform:translateX(-50%);background:linear-gradient(rgba(255,251,220,.9),rgba(255,240,180,0));clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);opacity:0;transition:opacity 1.2s}
+#intro.shine .road{opacity:1}
+#intro .ring{position:absolute;left:50%;top:62%;width:60px;height:16px;margin:-8px 0 0 -30px;border:3px solid rgba(255,255,255,.95);border-radius:50%;opacity:0}
+#intro .ring.go{animation:ring 1.8s ease-out forwards}
+@keyframes ring{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(9,6)}}
+#king{position:fixed;z-index:45;pointer-events:none;left:50%;bottom:38%;width:min(92vw,62vh);transform:translateX(-50%);will-change:transform}
+#king canvas{display:block;width:100%;height:auto}
+#mirror{position:absolute;left:50%;top:62%;width:min(92vw,62vh);transform:translateX(-50%) scaleY(-1);opacity:.28;-webkit-mask-image:linear-gradient(to top,#000,transparent 55%);mask-image:linear-gradient(to top,#000,transparent 55%)}
+#mirror canvas{display:block;width:100%;height:auto}
+#skip{position:fixed;right:18px;bottom:18px;z-index:60;pointer-events:auto;background:rgba(44,26,16,.82);color:#eddbb8;font:600 16px var(--serif);letter-spacing:.06em;text-transform:uppercase;border:1px solid #d1a866;border-radius:0;min-height:44px;padding:10px 22px;cursor:pointer}
+#load{position:absolute;left:50%;top:22%;transform:translateX(-50%);font:italic 500 20px var(--serif);color:#fff1da;text-shadow:0 1px 8px rgba(60,20,30,.5);transition:opacity .4s}
+body.intro{overflow:hidden}
+body.intro #site{transform:translateY(105vh)}
+#site{position:relative;z-index:30;will-change:transform}
+body.done #intro,body.done #skip,body.done #king{display:none}
+@media(prefers-reduced-motion:reduce){#intro,#skip,#king{display:none}body.intro{overflow:auto}body.intro #site{transform:none}.motes{display:none}html{scroll-behavior:auto}}
+
+</style>
+</head>
+<body class="intro">
+
+<div id="intro" aria-hidden="true">
+  <div class="sky"></div>
+  <div class="sun"></div>
+  <svg class="dunes" viewBox="0 0 1200 200" preserveAspectRatio="none">
+    <path d="M0 120 C180 60 300 70 460 110 S760 60 900 90 1100 120 1200 80 V200 H0Z" fill="#915f60"/>
+    <path d="M0 160 C160 120 320 130 480 150 S800 110 980 140 1120 150 1200 130 V200 H0Z" fill="#714433"/>
+  </svg>
+  <div class="lake"><div class="road"></div><div class="glint"></div></div>
+  <div id="mirror"><canvas></canvas></div>
+  <div class="ring"></div><div class="ring"></div>
+  <div id="load">The lake begins to shine…</div>
+</div>
+<div id="king" aria-hidden="true"><canvas width="640" height="627"></canvas></div>
+<button id="skip" type="button">Skip intro</button>
+
+
+<div id="site">
+<nav class="bar" id="bar" aria-label="Sections">
+  <a class="logo" href="#top"><img src="menu/logo.webp" width="1100" height="359" alt="Echoes of Sand"></a>
+  <a class="l" href="#banners"><i class="gem"></i>Kael</a>
+  <a class="l" href="#story"><i class="gem"></i>Story</a>
+  <a class="l" href="#world"><i class="gem"></i>World</a>
+  <a class="l" href="#powers"><i class="gem"></i>Powers</a>
+  <a class="plate" href="#download"><span>Download</span></a>
+</nav>
+
+<header class="hero" id="top">
+  <img class="still" src="menu/painting.webp" width="1672" height="941" alt="Kael in armour, sword in hand, on a rock before a desert citadel at sunset, a crimson banner beside him">
+  <canvas id="paint" aria-hidden="true"></canvas>
+  <canvas id="atmo" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <div class="menu">
+    <div class="logo"><img src="menu/logo.webp" width="1100" height="359" alt=""></div>
+    <h1>Echoes of Sand</h1>
+    <p class="tag">The sand remembers what the kingdom forgot.</p>
+    <div class="rule"></div>
+    <ul>
+      <li><a href="#download"><i class="gem"></i>Download soon</a></li>
+      <li><a href="#story"><i class="gem"></i>The story</a></li>
+      <li><a href="#world"><i class="gem"></i>The world</a></li>
+      <li><a href="#powers"><i class="gem"></i>Powers</a></li>
+    </ul>
+    <p class="foot">Release date to be announced</p>
+  </div>
+  <div class="edge"></div>
+</header>
+
+<section class="band banners" id="banners">
+  <div class="head">
+    <div class="rule"></div>
+    <h2>Kael, the last heir of Azhara</h2>
+    <p>Three banners for the three paths of one wanderer.</p>
+  </div>
+  <div class="flags">
+    <article class="flag f1"><div class="pole"></div><div class="cloth"><div class="in">
+      <svg class="sigil" viewBox="0 0 50 50" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M25 3 L29 21 L47 25 L29 29 L25 47 L21 29 L3 25 L21 21Z"/><path d="M10 10 L22 22 M40 10 L28 22 M10 40 L22 28 M40 40 L28 28"/><circle cx="25" cy="25" r="5"/></g><circle cx="25" cy="25" r="2" fill="currentColor"/></svg>
+      <h3>The Wanderer</h3><p class="motto">"Just the road, and the sword."</p>
+      <img src="kael/wanderer.webp" width="291" height="820" alt="Kael holding his sword upright before his face" loading="lazy">
+    </div></div></article>
+    <article class="flag f2"><div class="pole"></div><div class="cloth"><div class="in">
+      <svg class="sigil" viewBox="0 0 50 50" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M25 3 L29 21 L47 25 L29 29 L25 47 L21 29 L3 25 L21 21Z"/><path d="M10 10 L22 22 M40 10 L28 22 M10 40 L22 28 M40 40 L28 28"/><circle cx="25" cy="25" r="5"/></g><circle cx="25" cy="25" r="2" fill="currentColor"/></svg>
+      <h3>The Blade of Azhara</h3><p class="motto">"This place knows me. I have to see it through."</p>
+      <img src="kael/blade.webp" width="387" height="820" alt="Kael raising his sword to the sky" loading="lazy">
+    </div></div></article>
+    <article class="flag f3"><div class="pole"></div><div class="cloth"><div class="in">
+      <svg class="sigil" viewBox="0 0 50 50" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M25 3 L29 21 L47 25 L29 29 L25 47 L21 29 L3 25 L21 21Z"/><path d="M10 10 L22 22 M40 10 L28 22 M10 40 L22 28 M40 40 L28 28"/><circle cx="25" cy="25" r="5"/></g><circle cx="25" cy="25" r="2" fill="currentColor"/></svg>
+      <h3>The Storm</h3><p class="motto">"We will see about that."</p>
+      <img src="kael/storm.webp" width="370" height="820" alt="Kael with lightning crawling along his raised blade" loading="lazy">
+    </div></div></article>
+  </div>
+</section>
+
+<section class="band story" id="story">
+  <div class="wrap grid">
+    <div>
+      <h2>A buried kingdom remembers its last heir</h2>
+      <p class="drop">Kael crosses the desert alone. He has a blade, a pendant marked with a royal crest, and no idea how he got here. The village of Dara stands empty, half swallowed by sand, and a voice in an old shrine welcomes him back.</p>
+      <p>With Rin, a treasure hunter who has spent years chasing the lost kingdom of Azhara, he breaks three ancient seals, brings down a Stone Guardian and finds a temple mural of a warrior who wears his face.</p>
+      <p>Beyond the ruins lies the Forest of Ash. There Lyra, whose family has guarded the Heart of Sand for generations, joins the hunt. Someone is gathering the desert's creatures to wake the Heart, and only royal blood can wake it.</p>
+    </div>
+    <div class="chapters">
+      <article class="card chapter"><small><i class="gem"></i>Chapter I · 8 missions</small><h3>The Forgotten Kingdom</h3><p>From the empty village of Dara through the castle of Azhara to the Sunken Temple and its Sand Warden.</p></article>
+      <article class="card chapter"><small><i class="gem"></i>Chapter II · 11 missions</small><h3>The Heart of Sand</h3><p>Into the Forest of Ash, a buried royal city and the King's Fortress, to a black lake under the full moon.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band world" id="world">
+  <div class="wrap">
+    <div class="head">
+      <div class="rule"></div>
+      <h2>Six places the sand has kept</h2>
+      <p>Every picture here is filmed live in the game.</p>
+    </div>
+    <div class="places" id="places"></div>
+  </div>
+</section>
+
+<section class="band powers" id="powers">
+  <div class="wrap">
+    <div class="head">
+      <div class="rule"></div>
+      <h2>Powers come back as memories do</h2>
+      <p>Kael starts with only his sword. Each power returns at a turn of the story.</p>
+    </div>
+    <div class="slots" id="slots"></div>
+  </div>
+</section>
+
+<section class="band party" id="party">
+  <div class="wrap">
+    <div class="head">
+      <div class="rule"></div>
+      <h2>Who stands beside you</h2>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="band release" id="download">
+  <div class="wrap">
+    <div class="rule"></div>
+    <h2>The release date is coming soon</h2>
+    <div class="date plate hot"><span>Release date: to be announced</span></div>
+    <p>When it is announced, Echoes of Sand will be ready to download right here, from this page.</p>
+    <div class="dl">
+      <button class="plate" type="button" disabled aria-disabled="true"><span><i class="gem"></i>Download Echoes of Sand</span></button>
+      <small>Coming soon. Check back here for the download.</small>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="menu/logo.webp" width="1100" height="359" alt="Echoes of Sand" loading="lazy">
+  <span>An action RPG made with Unity. <a href="#top">Back to the top</a></span>
+</footer>
+</div>
+
+<script>
+{
+  const places = [
+    ['Dara', 'The empty village at the edge of the desert, its outer quarter burning when Kael arrives.', 'dara'],
+    ['The castle of Azhara', 'Walls, halls and three sealed wards, guarded by sentinels that still remember their orders.', 'castle'],
+    ['The Sunken Temple', 'Murals of the old kingdom, cold braziers and sand that hides from the light.', 'temple'],
+    ['The Forest of Ash', 'A forest burned grey by the Heart\'s power, and the Ash Hollow settlement in its clearing.', 'forest'],
+    ['The Buried City', 'A royal city of Azhara that rises from the earth when the pendant calls.', 'city'],
+    ['The black lake', 'The old altar of the Heart on the lakeshore, where the last night of the story is fought.', 'lake'],
+  ];
+  document.getElementById('places').innerHTML = places.map(([n, d, k]) =>
+    `<article class="card pl"><picture><source media="(prefers-reduced-motion: reduce)" srcset="places/${k}_still.jpg"><img src="places/${k}.webp" width="540" height="248" loading="lazy" alt="${n}, filmed in the game"><span class="live">In game</span></picture><div><h3>${n}</h3><p>${d}</p></div></article>`).join('');
+
+  const glyph = {
+    dash: '<path d="M6 26 H22 M10 18 H28 M14 10 H34" stroke="#f4d48c" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M28 22 L36 26 L28 30Z" fill="#f4d48c"/>',
+    parry: '<path d="M20 4 L34 10 V20 C34 28 27 34 20 36 C13 34 6 28 6 20 V10Z" fill="none" stroke="#f4d48c" stroke-width="3"/><path d="M12 28 L28 12" stroke="#fff1da" stroke-width="3" stroke-linecap="round"/>',
+    fire: '<path d="M20 4 C24 12 32 16 30 26 C29 32 24 36 20 36 C15 36 10 32 10 26 C10 20 15 18 16 12 C19 16 18 20 20 22 C22 18 22 10 20 4Z" fill="#ff8a3d"/><path d="M20 22 C23 25 25 28 23 32 C21 34 18 33 17 31 C16 28 19 26 20 22Z" fill="#ffe08a"/>',
+    thunder: '<path d="M23 3 L9 22 H19 L15 37 L31 16 H21Z" fill="#8fbcff"/>',
+  };
+  const powers = [
+    ['dash', 'Sand Dash', 'Ctrl', 'Move low and fast, like wind over the dunes, the way the canyon runners do.', 'Chapter I, after Rin joins'],
+    ['parry', 'Parry', 'L', 'Turn a blade aside just before it lands instead of taking the blow.', 'Chapter I, at the sand gate'],
+    ['fire', 'Pyromancy', 'Right click', 'Throw fire at the foe you face. Some things in the temple only fire can hurt.', 'Chapter I, in the Sunken Temple'],
+    ['thunder', 'Call Thunder', 'Hold X', 'Draw the storm in, mark a foe with your gaze, and bring the bolt down on it.', 'Chapter II'],
+  ];
+  document.getElementById('slots').innerHTML = powers.map(([g, n, k, d, w]) =>
+    `<div class="slot"><div><span class="icon"><svg viewBox="0 0 40 40" aria-hidden="true">${glyph[g]}</svg></span><div><h3>${n}</h3><kbd>${k}</kbd><p>${d}<span class="when">${w}</span></p></div></div></div>`).join('');
+
+  const party = [
+    ['K', '#a43311', 'Kael', 'The wanderer', 'He remembers only the road and the sword, but the ruins seem to know him.'],
+    ['R', '#b8762c', 'Rin', 'Treasure hunter', 'She has searched for Azhara for years. Quick, brave and never quiet for long.'],
+    ['L', '#5b4a78', 'Lyra', 'Guardian of the Heart', 'A warrior of the Ember Glade whose family has guarded the Heart of Sand for generations.'],
+  ];
+  document.getElementById('cards').innerHTML = party.map(([i, c, n, r, d]) =>
+    `<article class="card mate"><span class="crest" style="background:${c}"><b>${i}</b></span><h3>${n}</h3><span class="role">${r}</span><p>${d}</p></article>`).join('');
+
+  // the small top bar appears once the menu hero has scrolled away
+  const bar = document.getElementById('bar');
+  new IntersectionObserver(([e]) => bar.classList.toggle('on', !e.isIntersecting), { threshold: 0.08 }).observe(document.getElementById('top'));
+}
+
+// ------------------------------------------------------------------
+// The main menu's living painting, ported from the game:
+// LivingPainting.shader (cape, banner, clouds and birds moving through the motion mask)
+// and MenuAtmosphere.cs (slow breathing zoom, drift, mouse lean, sun glow, haze, embers and sand).
+{
+  const hero = document.getElementById('top');
+  const cv = document.getElementById('paint'), fx = document.getElementById('atmo');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const AR = 1672 / 941, SUN = [0.5, 0.42];
+  const MIN_ZOOM = 1.05, MAX_ZOOM = 1.14, BREATH = 44, PARALLAX = 0.014;
+  const GRADE = [0.9, 0.84, 0.8];   // the menu multiplies the painting by (0.55, 0.44, 0.41); lighter here for the website
+  const gl = cv.getContext('webgl', { premultipliedAlpha: false, antialias: false });
+  const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+
+  const VS = 'attribute vec2 p;varying vec2 v;uniform vec4 r;void main(){v=r.xy+(p*.5+.5)*r.zw;gl_Position=vec4(p,0.,1.);}';
+  const FS = `precision highp float;varying vec2 v;uniform sampler2D P,M;uniform float t;uniform vec3 g;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x),u.y);}
+vec4 mask(vec2 uv){uv=clamp(uv,.001,.999);return vec4(texture2D(M,vec2(uv.x,.5+uv.y*.5)).rgb,texture2D(M,vec2(uv.x,uv.y*.5)).r);}
+void main(){vec2 uv=v;vec4 m=mask(uv);float down=1.-uv.y;
+float gust=.65+.35*sin(t*.45)+.25*noise(vec2(t*.3,1.7));
+float bw=sin(down*34.-t*3.2+uv.x*18.)*.65+sin(down*13.-t*1.9)*.35;
+vec2 off=vec2(bw*.0055,cos(down*26.-t*2.7)*.0016)*m.g*gust;
+float cw=sin(uv.x*26.+down*22.-t*2.1)*.6+sin(down*41.-t*3.4+uv.x*9.)*.4;
+off+=vec2(cw*.0045,sin(uv.x*37.-t*2.6)*.0022)*m.r*gust;
+float ph=uv.x*95.;off+=vec2(sin(t*.8+ph)*.0018,sin(t*2.3+ph)*.0032)*m.a;
+vec2 churn=vec2(noise(uv*7.+t*.06)-.5,noise(uv*7.+13.1-t*.05)-.5)*.006;
+float p0=fract(t/16.),p1=fract(t/16.+.5);vec2 drift=vec2(-.016,.0025);float s=m.b;
+vec2 uvA=uv+off+(drift*(p0-.5)+churn)*s,uvB=uv+off+(drift*(p1-.5)+churn)*s;
+float k=1.-abs(1.-2.*p0);
+vec4 col=mix(texture2D(P,clamp(uvB,0.,1.)),texture2D(P,clamp(uvA,0.,1.)),k);
+gl_FragColor=vec4(col.rgb*g,1.);}`;
+
+  function program() {
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); return s; };
+    const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw gl.getProgramInfoLog(p);
+    gl.useProgram(p);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    return p;
+  }
+  function texture(img, unit) {
+    const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  }
+
+  // haze: soft rolling dust that wraps left to right, thinning at its top and bottom (MenuAtmosphere.HazeTexture)
+  function hazeTexture(seed, tint) {
+    const w = 256, h = 64, c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x2 = c.getContext('2d'), d = x2.createImageData(w, h);
+    const rnd = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453; return s - Math.floor(s); };
+    const vn = (x, y) => { const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+      const a = rnd(ix, iy), b = rnd(ix + 1, iy), cc = rnd(ix, iy + 1), dd = rnd(ix + 1, iy + 1); return (a + (b - a) * ux) * (1 - uy) + (cc + (dd - cc) * ux) * uy; };
+    const fbm = (x, y) => { let v = 0, amp = 0.55, f = 1; for (let i = 0; i < 4; i++) { v += vn(x * f, y * f) * amp; f *= 2.1; amp *= 0.5; } return v; };
+    for (let y = 0; y < h; y++) {
+      const fy = y / (h - 1); let band = Math.sin(fy * Math.PI); band *= band;
+      for (let x = 0; x < w; x++) {
+        const fxp = x / w, a = fbm(fxp * 6, fy * 2.2), b = fbm((fxp + 1) * 6, fy * 2.2), n = b + (a - b) * fxp;
+        const v = Math.min(1, Math.max(0, (n - 0.32) * 1.9)) * band, i = (y * w + x) * 4;
+        d.data[i] = tint[0]; d.data[i + 1] = tint[1]; d.data[i + 2] = tint[2]; d.data[i + 3] = v * tint[3] * 255;
+      }
+    }
+    x2.putImageData(d, 0, 0); return c;
+  }
+
+  const R = (a, b) => a + Math.random() * (b - a);
+  function respawn(p, anywhere) {
+    if (p.ember) {
+      p.x = R(-0.05, 1); p.y = anywhere ? R(0, 0.9) : R(-0.05, 0.25); p.vx = R(0.006, 0.03); p.vy = R(0.02, 0.06);
+      p.life = R(5, 11); p.size = R(4, 10); p.sway = R(0.004, 0.015); p.alpha = R(0.45, 0.95); p.col = [255, Math.round(R(0.42, 0.7) * 255), Math.round(R(0.12, 0.25) * 255)];
+    } else {
+      p.x = anywhere ? R(0, 1) : R(-0.1, 0.05); p.y = R(0, 0.75); p.vx = R(0.05, 0.16); p.vy = R(-0.012, 0.008);
+      p.life = R(4, 9); p.size = R(2, 4.5); p.sway = R(0.001, 0.004); p.alpha = R(0.18, 0.45); p.col = [242, 204, 153];
+    }
+    p.age = anywhere ? R(0, p.life) : 0; p.phase = R(0, 10);
+  }
+  const motes = [];
+  for (let i = 0; i < 55; i++) { const p = { ember: true }; respawn(p, true); motes.push(p); }
+  for (let i = 0; i < 110; i++) { const p = { ember: false }; respawn(p, true); motes.push(p); }
+
+  const ctx = fx.getContext('2d');
+  const hazeFar = hazeTexture(11, [199, 128, 82, 0.28]), hazeNear = hazeTexture(29, [140, 92, 61, 0.42]);
+  let W = 0, H = 0, dpr = 1, mouse = [0, 0], target = [0, 0], hxF = 0, hxN = 0, last = performance.now(), visible = true, uR = null, uT = null, ok = false;
+  addEventListener('pointermove', e => { target = [e.clientX / innerWidth - 0.5, 0.5 - e.clientY / innerHeight]; }, { passive: true });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
+
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 1.6);
+    W = Math.round(hero.clientWidth * dpr); H = Math.round(hero.clientHeight * dpr);
+    cv.width = fx.width = W; cv.height = fx.height = H;
+    if (ok) gl.viewport(0, 0, W, H);
+  }
+  addEventListener('resize', size);
+
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+    const t = still ? 22 : now / 1000;
+    if (visible || still) {
+      // the view breathes in and out and drifts a little; the mouse leans it
+      mouse[0] += (target[0] - mouse[0]) * Math.min(1, dt * 2.2); mouse[1] += (target[1] - mouse[1]) * Math.min(1, dt * 2.2);
+      const s0 = (Math.sin(t * Math.PI * 2 / BREATH - Math.PI / 2) + 1) * 0.5, k = s0 * s0 * (3 - 2 * s0);
+      const zoom = MIN_ZOOM + (MAX_ZOOM - MIN_ZOOM) * k;
+      const ca = W / H, bw = ca > AR ? 1 : ca / AR, bh = ca > AR ? AR / ca : 1, w = bw / zoom, h = bh / zoom;
+      const focus = ca < 1 ? 0.36 : 0.5;
+      let cx = focus + 0.018 * Math.sin(t * Math.PI * 2 / (BREATH * 1.6)) + mouse[0] * PARALLAX;
+      let cy = 0.5 + 0.010 * Math.cos(t * Math.PI * 2 / (BREATH * 1.25)) + mouse[1] * PARALLAX;
+      cx = Math.min(Math.max(cx, w / 2), 1 - w / 2); cy = Math.min(Math.max(cy, h / 2), 1 - h / 2);
+      const rx = cx - w / 2, ry = cy - h / 2;
+      if (ok) { gl.uniform4f(uR, rx, ry, w, h); gl.uniform1f(uT, t); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+
+      const sc = H / 1080;
+      ctx.clearRect(0, 0, W, H);
+      // sun glow stays on the painted sun and breathes, with a slow flicker of heat
+      const sx = (SUN[0] - rx) / w * W, sy = (1 - (SUN[1] - ry) / h) * H;
+      const breath = 0.5 + 0.5 * Math.sin(t * 0.7), flick = 0.5 + 0.5 * Math.sin(t * 0.6 * 2.3) * Math.sin(t * 0.37);
+      const rad = 410 * sc * (0.95 + 0.1 * breath) * zoom;
+      const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, rad);
+      const ga = 0.12 + 0.12 * breath + 0.05 * flick, gg = Math.round((0.46 + 0.08 * flick) * 255);
+      sg.addColorStop(0, `rgba(255,${gg},46,${ga})`); sg.addColorStop(1, 'rgba(255,120,46,0)');
+      ctx.fillStyle = sg; ctx.fillRect(sx - rad, sy - rad, rad * 2, rad * 2);
+      // wind comes in gusts: haze and sand speed up together
+      const gust = 1 + 1.4 * Math.pow(Math.max(0, Math.sin(t * 0.21)), 6);
+      if (!still) { hxF = (hxF + dt * 0.006 * gust) % 1; hxN = (hxN + dt * 0.016 * gust) % 1; }
+      const band = (img, y0, y1, ox, mx, my) => {
+        const top = (1 - y1) * H - my, hh = (y1 - y0) * H, tw = W + 240 * sc;
+        const startX = -120 * sc + mx + ox * tw;
+        ctx.drawImage(img, startX - tw, top, tw, hh); ctx.drawImage(img, startX, top, tw, hh);
+      };
+      band(hazeFar, 0.12, 0.72, hxF, mouse[0] * -12 * sc, mouse[1] * -12 * sc);
+      band(hazeNear, -0.05, 0.42, hxN, mouse[0] * -30 * sc, mouse[1] * -30 * sc);
+      // drifting embers and sand
+      for (const p of motes) {
+        if (!still) {
+          p.age += dt;
+          if (p.age >= p.life) { respawn(p, false); continue; }
+          p.x += p.vx * (p.ember ? 1 : gust) * dt; p.y += p.vy * dt;
+          if (p.x > 1.05) p.x -= 1.1;
+        }
+        const f = p.age / p.life, sway = Math.sin(t * (p.ember ? 1.3 : 2.5) + p.phase) * p.sway;
+        let a = Math.sin(f * Math.PI) * p.alpha; if (p.ember) a *= 0.75 + 0.25 * Math.sin(t * 9 + p.phase);
+        const px = (p.x + sway) * W + mouse[0] * (p.ember ? -40 : -55) * sc, py = (1 - p.y) * H - mouse[1] * (p.ember ? -40 : -55) * sc, r = p.size * sc * 0.5;
+        const g = ctx.createRadialGradient(px, py, 0, px, py, r);
+        g.addColorStop(0, `rgba(${p.col[0]},${p.col[1]},${p.col[2]},${a})`); g.addColorStop(1, `rgba(${p.col[0]},${p.col[1]},${p.col[2]},0)`);
+        ctx.fillStyle = g; ctx.fillRect(px - r, py - r, r * 2, r * 2);
+      }
+      // the menu's shade, kept light for the website: a little at the top, a soft vignette
+      const top = ctx.createLinearGradient(0, 0, 0, H * 0.32);
+      top.addColorStop(0, 'rgba(12,8,12,.32)'); top.addColorStop(1, 'rgba(12,8,12,0)'); ctx.fillStyle = top; ctx.fillRect(0, 0, W, H * 0.32);
+      const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.45, W / 2, H / 2, Math.hypot(W, H) * 0.62);
+      vg.addColorStop(0, 'rgba(20,10,5,0)'); vg.addColorStop(1, 'rgba(20,10,5,.42)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    }
+    if (!still) requestAnimationFrame(frame);
+  }
+
+  (async () => {
+    try {
+      if (!gl) throw 'no webgl';
+      const [paint, motion] = await Promise.all([load('menu/painting.webp'), load('menu/motion.png')]);
+      const p = program();
+      texture(paint, 0); texture(motion, 1);
+      gl.uniform1i(gl.getUniformLocation(p, 'P'), 0); gl.uniform1i(gl.getUniformLocation(p, 'M'), 1);
+      gl.uniform3f(gl.getUniformLocation(p, 'g'), GRADE[0], GRADE[1], GRADE[2]);
+      uR = gl.getUniformLocation(p, 'r'); uT = gl.getUniformLocation(p, 't');
+      ok = true; hero.classList.add('gl');
+    } catch (e) { cv.style.display = 'none'; }
+    size(); requestAnimationFrame(frame);
+  })();
+}
+
+{
+  // ---------------- the opening: Azrael rises out of the lake, flies up the screen, and the page flows up beneath him
+  const T = [0.0, 0.129, 0.221, 0.316, 0.398, 0.493, 0.682, 0.767, 0.86, 0.964, 1.075, 1.16, 1.27, 1.37, 1.481, 1.575, 1.684, 1.786, 1.9, 1.999, 2.116, 2.216, 2.323, 2.418, 2.522, 2.621, 2.725, 2.819, 2.921, 3.019, 3.127, 3.22, 3.322, 3.41, 3.512, 3.604, 3.698, 3.814, 3.903, 4.011, 4.1, 4.207, 4.294, 4.405, 4.498, 4.615, 4.705, 4.814, 4.903, 5.015, 5.085, 5.2, 5.296, 5.401, 5.491, 5.595, 5.685, 5.787, 5.876, 5.977, 6.068, 6.169, 6.259, 6.37, 6.46, 6.575, 6.673, 6.782, 6.874, 6.979, 7.07, 7.174, 7.263];
+  const body = document.body, intro = document.getElementById('intro'), site = document.getElementById('site');
+  const king = document.getElementById('king'), cv = king.querySelector('canvas'), cx = cv.getContext('2d');
+  const mir = document.querySelector('#mirror canvas'); mir.width = 640; mir.height = 627; const mx = mir.getContext('2d');
+  const frames = T.map((_, i) => { const im = new Image(); im.src = 'az/a' + String(i).padStart(2, '0') + '.webp'; return im; });
+
+  let finished = false, raf = 0;
+  const ease = t => t < 0.5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2;
+  const draw = im => { if (!im.complete || !im.naturalWidth) return; cx.clearRect(0, 0, 640, 627); cx.drawImage(im, 0, 0, 640, 627); mx.clearRect(0, 0, 640, 627); mx.drawImage(im, 0, 0, 640, 627); };
+  const finish = () => {
+    if (finished) return; finished = true; cancelAnimationFrame(raf);
+    site.style.transform = ''; body.classList.remove('intro'); body.classList.add('done');
+  };
+  document.getElementById('skip').addEventListener('click', finish);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
+
+  const speed = 1.25, lead = 1.1, riseEnd = lead + T[T.length - 1] / speed, up = 2.4;
+  const run = () => {
+    document.getElementById('load').style.display = 'none';
+    const t0 = performance.now();
+    let rung = false;
+    const tick = now => {
+      if (finished) return;
+      const t = (now - t0) / 1000;
+      if (t > 0.3) intro.classList.add('shine');
+      if (t >= lead && !rung) { rung = true; intro.querySelectorAll('.ring').forEach((r, i) => setTimeout(() => r.classList.add('go'), i * 450)); }
+      // the frames: his rise, then (once out of the water) his laugh, looping its last breath while he ascends
+      let ft = Math.max(0, t - lead) * speed, idx;
+      if (t < riseEnd) { idx = 0; while (idx < T.length - 1 && T[idx + 1] <= ft) idx++; }
+      else { const loop = 14, k = Math.floor((t - riseEnd) * 14) % (loop * 2); idx = T.length - 1 - (k < loop ? k : loop * 2 - 1 - k); }
+      if (t >= lead) draw(frames[idx]);
+      // ascend: he goes up and off the top of the screen; the page flows up beneath him
+      if (t > riseEnd) {
+        const a = Math.min(1, (t - riseEnd) / up), e = ease(a);
+        king.style.transform = `translateX(-50%) translateY(${-e * (innerHeight * 1.15)}px)`;
+        const b = Math.min(1, Math.max(0, (t - riseEnd - 0.35) / up)), eb = 1 - (1 - b) ** 3;
+        site.style.transform = `translateY(${(1 - eb) * 105}vh)`;
+        document.getElementById('mirror').style.opacity = 0.28 * (1 - a);
+        if (a >= 1 && b >= 1) { finish(); return; }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  };
+  if (!finished) {
+    let loaded = 0, started = false;
+    const go = () => { if (!started) { started = true; run(); } };
+    frames.forEach(im => { const f = () => { if (++loaded >= frames.length) go(); }; if (im.complete) f(); else { im.addEventListener('load', f); im.addEventListener('error', f); } });
+    setTimeout(go, 6000);
+  }
+}
+
+</script>
+</body>
+</html>
